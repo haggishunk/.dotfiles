@@ -7,5 +7,6 @@ go.sum
 **/fish/functions/
 **/fish/completions/
 **/fish/conf.d/
+**/git/identity.gitconfig
 .tags
 tags
