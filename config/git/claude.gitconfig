@@ -1,0 +1,32 @@
+# Global gitconfig for Claude Code sessions (set via GIT_CONFIG_GLOBAL in
+# ~/.claude/settings.json). Standalone on purpose: ~/.gitconfig rewrites
+# https to ssh, and ssh authenticates as the full-permission account through
+# the 1Password agent. Here every GitHub URL goes over https and authenticates
+# with the restricted token stored in GH_CONFIG_DIR.
+#
+# Name, email and signing key live in the untracked identity file included at
+# the end, written by the git-identity-setup fish function. The signing key is
+# a signing-only key in the macOS ssh-agent (unlocked by the login keychain),
+# registered on GitHub as a Signing key. It cannot push or call the API.
+
+[gpg]
+	format = ssh
+
+[commit]
+	gpgsign = true
+
+[merge]
+	conflictstyle = zdiff3
+
+[url "https://github.com/"]
+	insteadOf = git@github.com:
+	insteadOf = ssh://git@github.com/
+
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+
+# Last, so the identity file can override anything above (for example
+# commit.gpgsign = false on a machine with no signing key).
+[include]
+	path = ~/.config/git/identity.gitconfig
